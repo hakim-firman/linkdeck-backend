@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subscriptions",
+  "info": {
+    "singularName": "subscription",
+    "pluralName": "subscriptions",
+    "displayName": "Subscription"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "stripe_customer_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "stripe_subscription_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "subscription_status": {
+      "type": "enumeration",
+      "required": true,
+      "default": "active",
+      "enum": [
+        "active",
+        "canceled",
+        "past_due",
+        "trialing"
+      ]
+    },
+    "current_period_start": {
+      "type": "date",
+      "required": true
+    },
+    "current_period_end": {
+      "type": "date",
+      "required": true
+    },
+    "owner": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    }
+  }
+}

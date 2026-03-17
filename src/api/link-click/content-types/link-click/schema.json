@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "link_clicks",
+  "info": {
+    "singularName": "link-click",
+    "pluralName": "link-clicks",
+    "displayName": "LinkClick"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ip_hash": {
+      "type": "string"
+    },
+    "user_agent": {
+      "type": "string"
+    },
+    "referrer": {
+      "type": "string"
+    },
+    "country_code": {
+      "type": "string",
+      "maxLength": 2
+    },
+    "clicked_at": {
+      "type": "datetime"
+    },
+    "link": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::link.link",
+      "inversedBy": "link_clicks"
+    },
+    "page": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::page.page",
+      "inversedBy": "link_clicks"
+    }
+  }
+}
