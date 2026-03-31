@@ -1,20 +1,31 @@
-// import type { Core } from '@strapi/strapi';
+import type { Core } from '@strapi/strapi';
+
+const CHECKOUT_PERMISSION_ACTION =
+  'api::subscription.subscription.createCheckout';
 
 export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register() {},
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    const role = await strapi.db
+      .query('plugin::users-permissions.role')
+      .findOne({ where: { type: 'authenticated' } });
+
+    if (!role) return;
+
+    const existing = await strapi.db
+      .query('plugin::users-permissions.permission')
+      .findOne({
+        where: { action: CHECKOUT_PERMISSION_ACTION, role: role.id },
+      });
+
+    if (!existing) {
+      await strapi.db.query('plugin::users-permissions.permission').create({
+        data: {
+          action: CHECKOUT_PERMISSION_ACTION,
+          role: role.id,
+        },
+      });
+    }
+  },
 };

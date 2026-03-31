@@ -536,7 +536,7 @@ export interface ApiLinkClickLinkClick extends Struct.CollectionTypeSchema {
     singularName: 'link-click';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     clicked_at: Schema.Attribute.DateTime;
@@ -607,7 +607,7 @@ export interface ApiPageViewPageView extends Struct.CollectionTypeSchema {
     singularName: 'page-view';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     country_code: Schema.Attribute.String &
